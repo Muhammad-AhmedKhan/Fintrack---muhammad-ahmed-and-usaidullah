@@ -1,9 +1,11 @@
 body {
-    font-family: poppins, sans-serif;
-    background-color: #fbdae3;
-
-    
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #f3f2f2,#f6e3e8 60%, #ebbfd5);
+  background-attachment: fixed;
+  min-height: 50vh;
+  margin: 0;
 }
+
 
 header {
     text-align: center;
