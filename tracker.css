@@ -12,14 +12,16 @@ header {
     background-color: white;
     border-radius: 20px;
     padding: 10px;
-    width: 30%;
-    margin:0 auto;
+    width: 40%;
+    max-width: 500px;
+    margin:20px auto;
     box-shadow:  4px 4px rgba(0, 0, 0, 0.08);
     border: 5px solid #f8cfe6;
 }
 
 .container {
-    width: 30%;
+    width: 40%;
+    max-width: 900px;
     margin: auto
 }
 
@@ -60,6 +62,7 @@ h3{
 
 .income-expense {
     margin-top: 10px;
+    margin-bottom: 10px;
     display: flex;
     gap: 10px;
 }
@@ -92,6 +95,7 @@ h3{
     display: flex;
     align-items: center;
     justify-content: center;
+    
 }
 
 .income-expense > div:first-child span {
@@ -103,6 +107,8 @@ h3{
     background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
     color: white;
 }
+
+
 
 .savings {
         background-color: white;
@@ -197,4 +203,122 @@ h3{
     padding: 6px 12px;
     border-radius: 10px;
     border: none;
+}
+
+.expenses {
+    background-color: white;
+    border-radius: 20px;
+    padding: 20px;
+    border:5px solid #f8cfe6;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.expenses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.8em ;
+    font-weight: 400;
+    margin-top:0px;
+
+}
+
+.expenses-header button{
+    background-color: rgb(233, 30, 99);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.expenses-header button:hover {
+    background-color: rgb(182, 25, 77);
+    cursor: pointer;
+}
+
+.expense-filters button{
+    background-color: #fce8ee;
+    border : none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.7em;
+    font-weight: 500;
+}
+
+.expense-filters button:hover {
+    background-color: #f8cfe6;
+    cursor: pointer;
+}
+
+.expense-filters {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.expense-filters .active {
+    background-color: rgb(233, 30, 99);
+    color: white;
+}
+
+.expense-filters .active:hover {
+    background-color: rgb(182, 25, 77);
+    cursor: pointer;
+}
+
+.expense-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 5px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.expense-item h3{
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.expense-item p{
+    margin: 0;
+    font-size: 0.8em;
+    color: #6b7280;
+}
+
+.expense-item >p {
+    margin-left: auto;
+    color: #f7255f;
+    font-weight: 600;
+}
+
+.expense-item span {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fce8ee;
+    font-size: 0.8em;
+}
+
+.expense-item div p {
+    font-size: 0.8em;
+    color: #888;
+}
+
+@media (max-width: 800px) {
+    header {
+        width: 60%;
+    }
+
+    .container {
+        width: 70%;
+    }
 }
