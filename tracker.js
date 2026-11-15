@@ -1,14 +1,230 @@
 const container = document.getElementById('sakuraContainer');
 
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < 12; i++) {
     const petal = document.createElement('div');
     petal.className = 'petal';
     
-    petal.style.left = Math.random() * 100 + '%';
-    petal.style.width = (Math.random() * 6 + 10) + 'px';
-    petal.style.height = (Math.random() * 6 + 12) + 'px';
-    petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
-    petal.style.animationDelay = (Math.random() * 5) + 's';
+
+    petal.style.left = (Math.random() * 94 + 3) + '%';
+    
+
+    petal.style.width = (Math.random() * 4 + 13) + 'px';
+    petal.style.height = (Math.random() * 4 + 16) + 'px';
+    
+
+    petal.style.animationDuration = (Math.random() * 5 + 10) + 's';
+    petal.style.animationDelay = (Math.random() * 8) + 's';
     
     container.appendChild(petal);
 }
+
+
+
+//=--=-=--=-=-=---=-=-=---=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--==-=-=--==-
+
+
+
+const balanceEdit = document.getElementById("balanceEdit");
+
+const balanceInput = document.getElementById("balanceInput");
+const remMoney = document.getElementById("remMoney");
+const addItem = document.getElementById("addItem");
+const itemform = document.getElementById("itemform");
+const itemType = document.getElementById("itemType");
+const itemName = document.getElementById("itemName");
+const itemAmount = document.getElementById("itemAmount");
+const expenselist = document.querySelector(".expense-list");
+const allBtn = document.getElementById("allBtn");
+const expenseBtn = document.getElementById("expenseBtn");
+const incomeBtn = document.getElementById("incomeBtn");
+
+
+
+function editBalance() {
+    balanceEdit.style.display = "block";
+}
+
+function saveBalance() {
+    remMoney.textContent = "$" + balanceInput.value;
+    balanceEdit.style.display = "none";
+}
+
+
+function addNewItem() {
+    itemform.style.display = "block";
+}
+
+function saveItem() {
+    const type = itemType.value;
+    const name = itemName.value;
+    const amount = itemAmount.value;
+    const today = new Date();
+
+    const date = today.toLocaleDateString("en-US", {month: "short", day: "numeric"});
+
+
+    if(name=="" || amount == "") {
+        return;
+    }
+    
+    const newItem = document.createElement("div");
+    newItem.classList.add("expense-item")
+
+    newItem.innerHTML = `
+        <span></span>
+        <div>
+            <h3>${name}</h3>
+            <p>${date}</p>
+        </div>
+        <p class="${type}">${type === "expense" ? "-$" : "+$"}${amount}</p>
+    `;
+
+    expenselist.appendChild(newItem);
+
+    itemName.value = "";
+    itemAmount.value = "";
+
+    itemform.style.display = "none";
+}
+
+function showAll() {
+    const items = document.querySelectorAll(".expense-item");
+    for (let item of items) {
+        item.style.display = "flex";
+    }
+    setActive(allBtn);
+}
+
+function showExpenses () {
+    const items = document.querySelectorAll(".expense-item");
+
+    for (let item of items) {
+        if(item.querySelector(".expense")) {
+            item.style.display = "flex";
+        }
+        else {
+            item.style.display = "none";
+        }
+    }
+    setActive(expenseBtn);
+}
+
+function showIncome () {
+    const items = document.querySelectorAll(".expense-item");
+
+    for (let item of items) {
+        if(item.querySelector(".income")) {
+            item.style.display = "flex";
+        }
+        else {
+            item.style.display = "none";
+        }
+    }
+    setActive(incomeBtn);
+}
+
+function setActive(button) {
+    allBtn.classList.remove("active");
+    expenseBtn.classList.remove("active");
+    incomeBtn.classList.remove("active");
+
+    button.classList.add("active");
+}
+
+allBtn.onclick = showAll;
+expenseBtn.onclick = showExpenses;
+incomeBtn.onclick = showIncome;
+
+
+
+
+
+
+
+
+
+
+
+
+//SEPERATE ______________________________++++++++++++++_________________+++++++++++++++_______________++++++++++++____________++++++++++++__________++
+let goalTitle = "Tuition";
+let goalTarget = 3000;
+let goalCurrent = 600;
+
+
+const goaltitleE1 = document.querySelector('.cardheader h2');
+const goalFillE1 = document.querySelector('.progressfill');
+const goalTextE1 = document.querySelector('.goal span:last-child');
+
+
+function updateSavingsGoal() {
+    let  percentage = (goalCurrent / goalTarget) * 100;
+    goalFillE1.style.width = percentage + '%'
+    goalTextE1.textContent = `$${goalCurrent} / $${goalTarget}`;
+}
+
+
+const editBtn = document.querySelector('.buttoncss');
+const savingsEdit = document.querySelector('.savings-edit');
+const inputTitle = document.getElementById('inputGoalTitle');
+const inputTarget = document.getElementById('inputGoalTarget');
+const inputCurrent = document.getElementById('inputGoalCurrent');
+const saveBtn = document.getElementById('saveGoalBtn');
+
+
+
+editBtn.addEventListener('click', function() {
+    savingsEdit.style.display = 'flex';
+    inputTitle.value = goalTitle;
+    inputTarget.value = goalTarget;
+    inputCurrent.value = goalCurrent;
+});
+
+
+saveBtn.addEventListener('click', function() {
+    goalTitle = inputTitle.value;
+    goalTarget = Number(inputTarget.value);
+    goalCurrent = Number(inputCurrent.value);
+
+    goaltitleE1.textContent = goalTitle;
+    updateSavingsGoal();
+    savingsEdit.style.display = 'none';
+});
+
+
+const canvas = document.getElementById('miniChart');
+const ctx = canvas.getContext('2d');
+const breakdownBtn = document.querySelector('.pillon');
+const trendBtn = document.querySelector('.pillbutt');
+
+trendBtn.addEventListener('click', function() {
+    trendBtn.className = 'pillon';
+    breakdownBtn.className = 'pillbutt';
+    myChart.config.type = 'bar';
+    myChart.data.labels = ['Income','Expenses'];
+    myChart.data.datasets[0].label = 'Amount ($)';
+    myChart.data.datasets[0].data = [3000, 650];
+    myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
+    myChart.update();
+});
+
+const myChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Gas', 'Food', 'Rent'],
+        datasets: [{
+            data: [150, 200, 800],
+            backgroundColor: ['#f48fb1', '#ffd1dc', '#e91e63']
+        }]
+    }
+});
+
+breakdownBtn.addEventListener('click', function() {
+    breakdownBtn.className = 'pillon';
+    trendBtn.className = 'pillbutt';
+    myChart.config.type = 'doughnut';
+    myChart.data.labels = ['Gas', 'Food', 'Rent'];
+    myChart.data.datasets[0].data = [150, 200, 800];
+    myChart.data.datasets[0].backgroundColor = ['#f48fb1', '#ffd1dc', '#e91e63'];
+    myChart.update();
+});

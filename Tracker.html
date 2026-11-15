@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="sakura-container" id="sakuraContainer"></div>
@@ -15,29 +16,40 @@
         <h1>FinTrack</h1>
     </header>
     <div class="container">
-        
-    <section class="moneyleft">
-        <h3>MONEY LEFT</h3>
-        <p id="remMoney">$2,350</p>
-    </section>
-    <div class="income-expense">
-        <div>
-            <span>$</span>
-            <div>
-                <h3>Income</h3>
-                <p>$3000</p>
+    
+            
+        <section class="moneyleft">
+            <div class="money-header">
+                <h3>Current Balance</h3>
+                <button id="editBalance" onclick="editBalance()">✎</button>
             </div>
             
-        </div>
+            <p id="remMoney">$0</p>
 
-        <div>
-            <span>-</span>
-            <div>
-                <h3>Expenses</h3>
-                <p>$650</p>
+            <div id="balanceEdit">
+                <input type="number" id="balanceInput">
+                <button id="saveBalance" onclick="saveBalance()">Save</button>
             </div>
-            
-        </div>
+
+        </section>
+        <div class="income-expense">
+            <div>
+                <span>$</span>
+                <div>
+                    <h3>Income</h3>
+                    <p>$3000</p>
+                </div>
+                
+            </div>
+
+            <div>
+                <span>-</span>
+                <div>
+                    <h3>Expenses</h3>
+                    <p>$650</p>
+                </div>
+                
+            </div>
     </div>
 
     
@@ -48,14 +60,21 @@
         <div class="cardheader">
         <h3 class="">Savings Goal</h3>
         <h2>Tuition</h2>
-        <button class="buttoncss">edit1</button></div>
+        <button class="buttoncss">✎</button></div>
         <div class="progress">
             <div class="progressfill"></div>
         </div>
         <div class="goal">
             <span>Current goal </span>
             <span>$600/$3000</span>
+         
         </div>
+        <div class="savings-edit" style="display: none;">
+        <input type="text" class="goal-input" id="inputGoalTitle" placeholder="Goal Name">
+        <input type="number" class="goal-input" id="inputGoalTarget" placeholder="Target ($)">
+        <input type="number" class="goal-input" id="inputGoalCurrent" placeholder="Saved ($)">
+        <button class="save-goal-btn" id="saveGoalBtn">Save</button>
+</div>
         
     </section>
 
@@ -67,27 +86,37 @@
                 <button class="pillbutt">Trend</button>
             </div>
         </div>
+        <canvas id="miniChart"></canvas>
     </section>
     <div class="expenses">
         <div class="expenses-header">
             <h2>Expenses & Activity</h2>
-            <button>+ Add Item</button>
+            <button id="addItem" onclick="addNewItem()">+ Add Item</button>
+            
+        </div>
+
+        <div id="itemform">
+           <label for="itemType"></label>Type:</label>
+           <select id="itemType">
+                <option value="expense">Expenses</option>
+                <option value="income">Income</option>
+           </select>
+           <label for="itemName">Name:</label>
+           <input type="text" id="itemName" placeholder="e.g. Gas">
+           <label for="itemAmont">Amount:</label>
+           <input type="number" id="itemAmount" placeholder="e.g. 50">
+           <button onclick="saveItem()">Add</button>
+
         </div>
 
         <div class="expense-filters">
-            <button class="active">All</button>
-            <button>Expenses</button>
-            <button>Income</button>
+            <button id="allBtn" class="active">All</button>
+            <button id="expenseBtn">Expenses</button>
+            <button id="incomeBtn">Income</button>
         </div>
         <div class="expense-list">
             
             <div class="expense-item">
-                <span></span>
-                <div>
-                    <h3>Gas</h3>
-                    <p>Nov 10</p>
-                </div>
-                <p>-$50</p>
             </div>
         </div>
     </div>
