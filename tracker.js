@@ -37,7 +37,9 @@ const expenselist = document.querySelector(".expense-list");
 const allBtn = document.getElementById("allBtn");
 const expenseBtn = document.getElementById("expenseBtn");
 const incomeBtn = document.getElementById("incomeBtn");
-
+const totalIncome = document.getElementById("totalIncome");
+const totalExpense = document.getElementById("totalExpense");
+let startingBalance = 0;
 
 
 function editBalance() {
@@ -45,10 +47,17 @@ function editBalance() {
 }
 
 function saveBalance() {
+    startingBalance = Number(balanceInput.value);
     remMoney.textContent = "$" + balanceInput.value;
     balanceEdit.style.display = "none";
 }
 
+function updateBalance() {
+    const income = Number(totalIncome.textContent.replace("$", ""));
+    const expense = Number(totalExpense.textContent.replace("$",""));
+    const balance = startingBalance + income - expense;
+    remMoney.textContent = "$" + balance;
+}
 
 function addNewItem() {
     itemform.style.display = "block";
@@ -80,11 +89,14 @@ function saveItem() {
     `;
 
     expenselist.appendChild(newItem);
-
+    updateIncome();
+    updateExpense();
+    updateBalance();
     itemName.value = "";
     itemAmount.value = "";
 
     itemform.style.display = "none";
+    
 }
 
 function showAll() {
@@ -135,9 +147,35 @@ allBtn.onclick = showAll;
 expenseBtn.onclick = showExpenses;
 incomeBtn.onclick = showIncome;
 
+function updateIncome () {
+    const items = document.querySelectorAll(".expense-item");
+    let total = 0;
 
+    for (let item of items) {
+        if(item.querySelector(".income")) {
+            const amount = Number(
+                item.querySelector(".income").textContent.replace("+$", "")
+            );
+            total += amount;
+        }
+    }
+    totalIncome.textContent = "$" + total;
+}
 
+function updateExpense () {
+    const items = document.querySelectorAll(".expense-item");
+    let total = 0;
 
+    for (let item of items) {
+        if(item.querySelector(".expense")) {
+            const amount = Number (
+                item.querySelector(".expense").textContent.replace("-$", "")
+            );
+            total += amount;
+        }
+    }
+    totalExpense.textContent = "$" + total;  
+}
 
 
 
