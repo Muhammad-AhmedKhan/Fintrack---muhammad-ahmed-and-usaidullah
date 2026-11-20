@@ -27,23 +27,8 @@ let transactions = [];
 const savedTransactions = localStorage.getItem("transactions");
 const expenselist = document.querySelector(".expense-list");
 
-if (savedTransactions !== null) {
-    transactions = JSON.parse(savedTransactions);
-}
 
-for (let transaction of transactions) {
-    const newItem = document.createElement("div");
-    newItem.classList.add("expense-item");
-    newItem.innerHTML = `
-        <span></span>
-        <div>
-            <h3>${transaction.name}</h3>
-            <p>${transaction.date}</p>
-        </div>
-        <p class="${transaction.type}">${transaction.type=== "expense" ? "-$" : "+$"}${transaction.amount}</p>
-    `;
-    expenselist.appendChild(newItem);
-}
+
 
 const balanceEdit = document.getElementById("balanceEdit");
 
@@ -62,10 +47,53 @@ const totalIncome = document.getElementById("totalIncome");
 const totalExpense = document.getElementById("totalExpense");
 let startingBalance = 0;
 
+if (savedTransactions !== null) {
+    transactions = JSON.parse(savedTransactions);
+}
+
+for (let transaction of transactions) {
+    displayTransaction(transaction);
+}
+
+updateIncome();
+updateExpense();
+updateBalance();
+
 
 function editBalance() {
     balanceEdit.style.display = "block";
 }
+
+function displayTransaction(transaction) {
+    const newItem = document.createElement("div");
+    newItem.classList.add("expense-item");
+    newItem.dataset.id = transaction.id;
+    newItem.innerHTML = `
+        <span></span>
+        <div>
+            <h3>${transaction.name}</h3>
+            <p>${transaction.date}</p>
+        </div>
+        <p class="${transaction.type}">${transaction.type=== "expense" ? "-$" : "+$"}${transaction.amount}</p>
+        <button onclick="deleteTransaction(${transaction.id})">🗑️</button>
+    `;
+    expenselist.appendChild(newItem);
+    
+}   
+
+function deleteTransaction(id) {
+    transactions = transactions.filter(item => item.id !== id);
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+
+    const itemToDelete = document.querySelector(`.expense-item[data-id="${id}"]`);
+
+    itemToDelete.remove();
+
+    updateIncome();
+    updateExpense();
+    updateBalance();
+}
+
 
 function saveBalance() {
     startingBalance = Number(balanceInput.value);
@@ -99,6 +127,7 @@ function saveItem() {
     }
 
     const transaction = {
+        id: Date.now(),
         type: type,
         name: name,
         amount: Number(amount),
@@ -109,19 +138,9 @@ function saveItem() {
 
     localStorage.setItem("transactions", JSON.stringify(transactions));
     
-    const newItem = document.createElement("div");
-    newItem.classList.add("expense-item")
+    displayTransaction(transaction);
 
-    newItem.innerHTML = `
-        <span></span>
-        <div>
-            <h3>${name}</h3>
-            <p>${date}</p>
-        </div>
-        <p class="${type}">${type === "expense" ? "-$" : "+$"}${amount}</p>
-    `;
-
-    expenselist.appendChild(newItem);
+    
     updateIncome();
     updateExpense();
     updateBalance();

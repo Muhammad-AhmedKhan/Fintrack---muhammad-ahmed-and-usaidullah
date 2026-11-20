@@ -427,6 +427,22 @@ h3{
     cursor: pointer;
 }
 
+.expense-item button {
+    border: none;
+    background-color: #fce8ee;
+    color: #f7255f;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.expense-item button:hover {
+    background-color: #f7255f;
+    color: white;
+}
+
 @media (max-width: 800px) {
     header {
         width: 60%;
