@@ -22,7 +22,28 @@ for (let i = 0; i < 12; i++) {
 
 //=--=-=--=-=-=---=-=-=---=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=--==-=-=--==-
 
+let transactions = [];
 
+const savedTransactions = localStorage.getItem("transactions");
+const expenselist = document.querySelector(".expense-list");
+
+if (savedTransactions !== null) {
+    transactions = JSON.parse(savedTransactions);
+}
+
+for (let transaction of transactions) {
+    const newItem = document.createElement("div");
+    newItem.classList.add("expense-item");
+    newItem.innerHTML = `
+        <span></span>
+        <div>
+            <h3>${transaction.name}</h3>
+            <p>${transaction.date}</p>
+        </div>
+        <p class="${transaction.type}">${transaction.type=== "expense" ? "-$" : "+$"}${transaction.amount}</p>
+    `;
+    expenselist.appendChild(newItem);
+}
 
 const balanceEdit = document.getElementById("balanceEdit");
 
@@ -33,7 +54,7 @@ const itemform = document.getElementById("itemform");
 const itemType = document.getElementById("itemType");
 const itemName = document.getElementById("itemName");
 const itemAmount = document.getElementById("itemAmount");
-const expenselist = document.querySelector(".expense-list");
+
 const allBtn = document.getElementById("allBtn");
 const expenseBtn = document.getElementById("expenseBtn");
 const incomeBtn = document.getElementById("incomeBtn");
@@ -48,6 +69,7 @@ function editBalance() {
 
 function saveBalance() {
     startingBalance = Number(balanceInput.value);
+    localStorage.setItem("startingBalance", startingBalance);
     remMoney.textContent = "$" + balanceInput.value;
     balanceEdit.style.display = "none";
 }
@@ -75,6 +97,17 @@ function saveItem() {
     if(name=="" || amount == "") {
         return;
     }
+
+    const transaction = {
+        type: type,
+        name: name,
+        amount: Number(amount),
+        date: date
+    }
+
+    transactions.push(transaction);
+
+    localStorage.setItem("transactions", JSON.stringify(transactions));
     
     const newItem = document.createElement("div");
     newItem.classList.add("expense-item")
@@ -266,3 +299,11 @@ breakdownBtn.addEventListener('click', function() {
     myChart.data.datasets[0].backgroundColor = ['#f48fb1', '#ffd1dc', '#e91e63'];
     myChart.update();
 });
+
+//------------------------------USAID STARTS HERE-----------------------------
+const savedBalance = localStorage.getItem("startingBalance");
+
+if (savedBalance !== null) {
+    startingBalance = Number(savedBalance);
+    updateBalance();
+}
