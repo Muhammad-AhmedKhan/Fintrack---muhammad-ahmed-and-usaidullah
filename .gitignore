@@ -1,0 +1,10 @@
+# Excel temporary files
+~$*.xlsx
+.~lock.*#
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code environment / logs
+.vscode/
