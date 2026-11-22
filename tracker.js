@@ -254,6 +254,7 @@ function updateSavingsGoal() {
     goalFillE1.style.width = percentage + '%'
     goalTextE1.textContent = `$${goalCurrent} / $${goalTarget}`;
 }
+updateSavingsGoal();
 
 
 const editBtn = document.querySelector('.buttoncss');
@@ -319,7 +320,7 @@ saveBtn.addEventListener('click', function() {
     
 // });
 
-//------------------------------USAID STARTS HERE-----------------------------
+
 const canvas = document.getElementById('miniChart');
 const ctx = canvas.getContext('2d');
 
