@@ -92,6 +92,7 @@ function deleteTransaction(id) {
     updateIncome();
     updateExpense();
     updateBalance();
+    updateBreakdownChart();
 }
 
 
@@ -144,6 +145,7 @@ function saveItem() {
     updateIncome();
     updateExpense();
     updateBalance();
+    updateBreakdownChart();
     itemName.value = "";
     itemAmount.value = "";
 
@@ -282,47 +284,179 @@ saveBtn.addEventListener('click', function() {
 });
 
 
+// const canvas = document.getElementById('miniChart');
+// const ctx = canvas.getContext('2d');
+// const breakdownBtn = document.querySelector('.pillon');
+// const trendBtn = document.querySelector('.pillbutt');
+
+// trendBtn.addEventListener('click', function() {
+//     trendBtn.className = 'pillon';
+//     breakdownBtn.className = 'pillbutt';
+//     myChart.config.type = 'bar';
+//     myChart.data.labels = ['Income','Expenses'];
+//     myChart.data.datasets[0].label = 'Amount ($)';
+//     myChart.data.datasets[0].data = [3000, 650];
+//     myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
+//     myChart.update();
+// });
+
+// const myChart = new Chart(ctx, {
+//     type: 'doughnut',
+//     data: {
+//         labels: [],
+//         datasets: [{
+//             data: [],
+//             backgroundColor: ['#f48fb1', '#ffd1dc', '#e91e63']
+//         }]
+//     }
+// });
+
+// breakdownBtn.addEventListener('click', function() {
+//     breakdownBtn.className = 'pillon';
+//     trendBtn.className = 'pillbutt';
+//     myChart.config.type = 'doughnut';
+//     updateBreakdownChart();
+    
+// });
+
+//------------------------------USAID STARTS HERE-----------------------------
 const canvas = document.getElementById('miniChart');
 const ctx = canvas.getContext('2d');
+
 const breakdownBtn = document.querySelector('.pillon');
 const trendBtn = document.querySelector('.pillbutt');
-
-trendBtn.addEventListener('click', function() {
-    trendBtn.className = 'pillon';
-    breakdownBtn.className = 'pillbutt';
-    myChart.config.type = 'bar';
-    myChart.data.labels = ['Income','Expenses'];
-    myChart.data.datasets[0].label = 'Amount ($)';
-    myChart.data.datasets[0].data = [3000, 650];
-    myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
-    myChart.update();
-});
 
 const myChart = new Chart(ctx, {
     type: 'doughnut',
     data: {
-        labels: ['Gas', 'Food', 'Rent'],
+        labels: [],
         datasets: [{
-            data: [150, 200, 800],
+            data: [],
             backgroundColor: ['#f48fb1', '#ffd1dc', '#e91e63']
         }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                display: true,
+                position: "bottom"
+            }
+        },
+        layout: {
+            padding: {
+                left: 60,
+                right: 60
+            }
+        },
+        scales: {
+            x: {
+                display: true,
+                type: "category",
+                offset: true
+            },
+            y: {
+                display: true
+            }
+        }
     }
 });
 
-breakdownBtn.addEventListener('click', function() {
-    breakdownBtn.className = 'pillon';
-    trendBtn.className = 'pillbutt';
-    myChart.config.type = 'doughnut';
-    myChart.data.labels = ['Gas', 'Food', 'Rent'];
-    myChart.data.datasets[0].data = [150, 200, 800];
-    myChart.data.datasets[0].backgroundColor = ['#f48fb1', '#ffd1dc', '#e91e63'];
+function updateBreakdownChart () {
+    let breakdown = {};
+    for (let transaction of transactions) {
+        if (transaction.type === "expense") {
+            if (breakdown[transaction.name]) {
+                breakdown[transaction.name] += transaction.amount;
+            }
+            else {
+                breakdown[transaction.name] = transaction.amount;
+            }
+        }        
+    }
+    const labels = Object.keys(breakdown);
+    const data = Object.values(breakdown);
+    const pinkColors = [
+        '#f48fb1',
+        '#d81b60',
+        '#f8bbd0',
+        '#e91e63',
+        '#ad1457',
+        '#f06292',
+        '#c2185b',
+        '#ec407a'
+    ];
+
+    const colors = [];
+
+    for (let i = 0; i < labels.length; i++) {
+        colors.push(pinkColors[i % pinkColors.length]);
+    }
+    if (data.length===0) {
+        canvas.style.display = "none";
+        return;
+    }
+    canvas.style.display = "block";
+
+    myChart.config.type = "doughnut";
+    myChart.options.plugins.legend.display = true;
+    myChart.options.plugins.legend.position = "bottom";
+    myChart.options.scales.x.display = false;
+    myChart.options.scales.y.display = false;
+    
+    myChart.data.labels = labels;
+    myChart.data.datasets[0].data = data;
+    myChart.data.datasets[0].backgroundColor = colors;
+    myChart.resize();
     myChart.update();
+}
+
+breakdownBtn.addEventListener ('click', function() {
+    breakdownBtn.className = 'pillon';
+    trendBtn.className = 'pillbutt'
+    updateBreakdownChart();
 });
 
-//------------------------------USAID STARTS HERE-----------------------------
+updateBreakdownChart();
+
+function updateTrendChart () {
+    const income = Number(totalIncome.textContent.replace("$",""));
+    const expenses = Number(totalExpense.textContent.replace("$",""));
+
+    if (income === 0 && expenses === 0) {
+        canvas.style.display = "none";
+    return;
+    }
+
+    canvas.style.display = "block";
+
+    myChart.config.type = "bar";
+    myChart.options.plugins.legend.display = false;
+    myChart.options.scales.x.display = true;
+    
+    myChart.options.scales.x.grid.display = false;
+    myChart.options.scales.y.display = true;
+
+    myChart.data.labels = ["Income", "Expenses"];
+    myChart.data.datasets[0].data = [income, expenses];
+    
+
+    myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
+    myChart.data.datasets[0].barPercentage = 0.7;
+
+    myChart.update();
+}
+
+trendBtn.addEventListener('click',function() {
+    trendBtn.className = 'pillon';
+    breakdownBtn.className = 'pillbutt';
+    updateTrendChart();
+})
+
+
 const savedBalance = localStorage.getItem("startingBalance");
 
 if (savedBalance !== null) {
     startingBalance = Number(savedBalance);
     updateBalance();
 }
+
