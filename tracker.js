@@ -74,7 +74,7 @@ function displayTransaction(transaction) {
             <h3>${transaction.name}</h3>
             <p>${transaction.date}</p>
         </div>
-        <p class="${transaction.type}">${transaction.type=== "expense" ? "-$" : "+$"}${transaction.amount}</p>
+        <p class="${transaction.type}">${transaction.type === "expense" ? "-$" : "+$"}${transaction.amount}</p>
         <button onclick="deleteTransaction(${transaction.id})">🗑️</button>
     `;
     expenselist.appendChild(newItem);
@@ -86,8 +86,14 @@ function deleteTransaction(id) {
     localStorage.setItem("transactions", JSON.stringify(transactions));
 
     const itemToDelete = document.querySelector(`.expense-item[data-id="${id}"]`);
-
     itemToDelete.remove();
+
+    // Send delete request to Flask → removes row from Excel
+    fetch("http://127.0.0.1:5000/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: id })
+    });
 
     updateIncome();
     updateExpense();
@@ -136,21 +142,23 @@ function saveItem() {
     }
 
     transactions.push(transaction);
-
     localStorage.setItem("transactions", JSON.stringify(transactions));
-    
     displayTransaction(transaction);
 
-    
+    // Send to Flask → saves new row to Excel
+    fetch("http://127.0.0.1:5000/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(transaction)
+    });
+
     updateIncome();
     updateExpense();
     updateBalance();
     updateBreakdownChart();
     itemName.value = "";
     itemAmount.value = "";
-
     itemform.style.display = "none";
-    
 }
 
 function showAll() {
@@ -232,12 +240,6 @@ function updateExpense () {
 }
 
 
-
-
-
-
-
-
 //SEPERATE ______________________________++++++++++++++_________________+++++++++++++++_______________++++++++++++____________++++++++++++__________++
 let goalTitle = "Tuition";
 let goalTarget = 3000;
@@ -250,10 +252,11 @@ const goalTextE1 = document.querySelector('.goal span:last-child');
 
 
 function updateSavingsGoal() {
-    let  percentage = (goalCurrent / goalTarget) * 100;
-    goalFillE1.style.width = percentage + '%'
+    let percentage = (goalCurrent / goalTarget) * 100;
+    goalFillE1.style.width = percentage + '%';
     goalTextE1.textContent = `$${goalCurrent} / $${goalTarget}`;
 }
+
 updateSavingsGoal();
 
 
@@ -285,42 +288,7 @@ saveBtn.addEventListener('click', function() {
 });
 
 
-// const canvas = document.getElementById('miniChart');
-// const ctx = canvas.getContext('2d');
-// const breakdownBtn = document.querySelector('.pillon');
-// const trendBtn = document.querySelector('.pillbutt');
-
-// trendBtn.addEventListener('click', function() {
-//     trendBtn.className = 'pillon';
-//     breakdownBtn.className = 'pillbutt';
-//     myChart.config.type = 'bar';
-//     myChart.data.labels = ['Income','Expenses'];
-//     myChart.data.datasets[0].label = 'Amount ($)';
-//     myChart.data.datasets[0].data = [3000, 650];
-//     myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
-//     myChart.update();
-// });
-
-// const myChart = new Chart(ctx, {
-//     type: 'doughnut',
-//     data: {
-//         labels: [],
-//         datasets: [{
-//             data: [],
-//             backgroundColor: ['#f48fb1', '#ffd1dc', '#e91e63']
-//         }]
-//     }
-// });
-
-// breakdownBtn.addEventListener('click', function() {
-//     breakdownBtn.className = 'pillon';
-//     trendBtn.className = 'pillbutt';
-//     myChart.config.type = 'doughnut';
-//     updateBreakdownChart();
-    
-// });
-
-
+//------------------------------CHART STARTS HERE-----------------------------
 const canvas = document.getElementById('miniChart');
 const ctx = canvas.getContext('2d');
 
@@ -411,9 +379,9 @@ function updateBreakdownChart () {
     myChart.update();
 }
 
-breakdownBtn.addEventListener ('click', function() {
+breakdownBtn.addEventListener('click', function() {
     breakdownBtn.className = 'pillon';
-    trendBtn.className = 'pillbutt'
+    trendBtn.className = 'pillbutt';
     updateBreakdownChart();
 });
 
@@ -425,7 +393,7 @@ function updateTrendChart () {
 
     if (income === 0 && expenses === 0) {
         canvas.style.display = "none";
-    return;
+        return;
     }
 
     canvas.style.display = "block";
@@ -433,25 +401,22 @@ function updateTrendChart () {
     myChart.config.type = "bar";
     myChart.options.plugins.legend.display = false;
     myChart.options.scales.x.display = true;
-    
-    myChart.options.scales.x.grid.display = false;
+    myChart.options.scales.x.grid = { display: false };
     myChart.options.scales.y.display = true;
 
     myChart.data.labels = ["Income", "Expenses"];
     myChart.data.datasets[0].data = [income, expenses];
-    
-
     myChart.data.datasets[0].backgroundColor = ['#10b981', '#f7255f'];
     myChart.data.datasets[0].barPercentage = 0.7;
 
     myChart.update();
 }
 
-trendBtn.addEventListener('click',function() {
+trendBtn.addEventListener('click', function() {
     trendBtn.className = 'pillon';
     breakdownBtn.className = 'pillbutt';
     updateTrendChart();
-})
+});
 
 
 const savedBalance = localStorage.getItem("startingBalance");
@@ -460,4 +425,3 @@ if (savedBalance !== null) {
     startingBalance = Number(savedBalance);
     updateBalance();
 }
-
