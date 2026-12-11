@@ -88,7 +88,7 @@ function deleteTransaction(id) {
     const itemToDelete = document.querySelector(`.expense-item[data-id="${id}"]`);
     itemToDelete.remove();
 
-    // Send delete request to Flask → removes row from Excel
+    
     fetch("http://127.0.0.1:5000/delete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -145,7 +145,7 @@ function saveItem() {
     localStorage.setItem("transactions", JSON.stringify(transactions));
     displayTransaction(transaction);
 
-    // Send to Flask → saves new row to Excel
+    
     fetch("http://127.0.0.1:5000/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -288,7 +288,7 @@ saveBtn.addEventListener('click', function() {
 });
 
 
-//------------------------------CHART STARTS HERE-----------------------------
+//----------------------------------------------------------
 const canvas = document.getElementById('miniChart');
 const ctx = canvas.getContext('2d');
 
