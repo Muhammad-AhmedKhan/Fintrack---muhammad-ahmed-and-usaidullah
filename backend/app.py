@@ -4,7 +4,10 @@ import openpyxl
 
 app = Flask(__name__)
 CORS(app)
-EXCEL_FILE = "budget.xlsx"
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+EXCEL_FILE = os.path.join(BASE_DIR, "budget.xlsx")
 
 @app.route("/add", methods=["POST"])
 def add_transaction():

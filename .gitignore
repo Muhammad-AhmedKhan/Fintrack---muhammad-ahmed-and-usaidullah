@@ -1,10 +1,26 @@
-# Excel temporary files
-~$*.xlsx
-.~lock.*#
+
+# Python virtual environments
+.venv/
+venv/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
-# VS Code environment / logs
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Excel temporary lock files
+.~lock.*
+
+# Environment variables and secrets
+.env
+
+# Editor settings
 .vscode/
+
+# Project documents and logs
+*.pdf
+*.log
